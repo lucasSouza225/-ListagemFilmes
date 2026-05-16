@@ -8,6 +8,8 @@ import {
     FlatList
 } from 'react-native';
 
+import { Feather, MaterialIcons, Ionicons } from '@expo/vector-icons';
+
 import styles from '../styles/homeStyles';
 import useFilmes from '../hooks/useFilmes';
 import FilmeItem from '../components/FilmeItem';
@@ -40,7 +42,7 @@ export default function Home() {
 
             <View style={styles.header}>
                 <Text style={styles.title}>
-                    🎬 Meus Filmes
+                     Meus Filmes
                 </Text>
             </View>
 
@@ -64,7 +66,9 @@ export default function Home() {
                     style={styles.button}
                     onPress={handleAdd}
                 >
+                    
                     <Text style={styles.buttonText}>
+                        <Feather name="plus" size={18} color="#fff" />
                         Adicionar
                     </Text>
                 </TouchableOpacity>

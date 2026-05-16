@@ -1,5 +1,5 @@
 export default {
-    primary: '#6B46C1',
+    primary: '#465fc1',
     white: '#fff',
     background: '#f5f5f5',
     border: '#ddd',

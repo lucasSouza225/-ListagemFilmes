@@ -5,6 +5,8 @@ import {
     TouchableOpacity
 } from 'react-native';
 
+import { Feather } from '@expo/vector-icons';
+
 import styles from '../styles/homeStyles';
 
 export default function FilmeItem({
@@ -28,9 +30,7 @@ export default function FilmeItem({
             <TouchableOpacity
                 onPress={() => onDelete(filme.id)}
             >
-                <Text style={styles.deleteButton}>
-                    ❌
-                </Text>
+                <Feather name="trash-2" size={22} color="#FF6B6B" />
             </TouchableOpacity>
 
         </View>
