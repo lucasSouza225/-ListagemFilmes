@@ -5,25 +5,34 @@ import {
     TouchableOpacity
 } from 'react-native';
 
+import styles from '../styles/homeStyles';
+
 export default function FilmeItem({
     filme,
-    onDelete,
+    onDelete
 }) {
-    return (
-        <View>
-            <Text>{filme.nome}</Text>
 
-            <Text>
-                {filme.genero}
-            </Text>
+    return (
+        <View style={styles.filmeItem}>
+
+            <View style={styles.filmeInfo}>
+                <Text style={styles.filmeNome}>
+                    {filme.nome}
+                </Text>
+
+                <Text style={styles.filmeGenero}>
+                    {filme.genero}
+                </Text>
+            </View>
 
             <TouchableOpacity
-                onPress={() =>
-                    onDelete(filme.id)
-                }
+                onPress={() => onDelete(filme.id)}
             >
-                <Text>❌</Text>
+                <Text style={styles.deleteButton}>
+                    ❌
+                </Text>
             </TouchableOpacity>
+
         </View>
     );
 }
