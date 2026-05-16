@@ -1,23 +1,5 @@
-import React from 'react';
-import { SafeAreaView, StyleSheet, Platform, StatusBar, KeyboardAvoidingView } from 'react-native';
-import { Header } from './components/Header';
-
+import Home from './src/screens/Home';
 
 export default function App() {
-
-  return (
-    
-        <Header totalFilmes={stats.total} />
-        
-  );
+    return <Home />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f5f5f5',
-  },
-  keyboardView: {
-    flex: 1,
-  },
-});
