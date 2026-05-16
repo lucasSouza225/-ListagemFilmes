@@ -5,3 +5,5 @@
 -- Para dar inicio ao projeto
     cd meus-filmes 
     npm install
+    npx expo start 
+    npx expo start --web
