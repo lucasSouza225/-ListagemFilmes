@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 
-
-
 import {
     View,
     Text,
@@ -10,8 +8,8 @@ import {
     FlatList
 } from 'react-native';
 
+import styles from '../styles/homeStyles';
 import useFilmes from '../hooks/useFilmes';
-
 import FilmeItem from '../components/FilmeItem';
 import EmptyState from '../components/EmptyState';
 
@@ -38,31 +36,40 @@ export default function Home() {
     }
 
     return (
-        <View>
+        <View style={styles.container}>
 
-            <Text>
-                🎬 Meus Filmes
-            </Text>
-
-            <TextInput
-                placeholder='Nome'
-                value={nome}
-                onChangeText={setNome}
-            />
-
-            <TextInput
-                placeholder='Gênero'
-                value={genero}
-                onChangeText={setGenero}
-            />
-
-            <TouchableOpacity
-                onPress={handleAdd}
-            >
-                <Text>
-                    Adicionar
+            <View style={styles.header}>
+                <Text style={styles.title}>
+                    🎬 Meus Filmes
                 </Text>
-            </TouchableOpacity>
+            </View>
+
+            <View style={styles.form}>
+
+                <TextInput
+                    style={styles.input}
+                    placeholder="Nome do filme"
+                    value={nome}
+                    onChangeText={setNome}
+                />
+
+                <TextInput
+                    style={styles.input}
+                    placeholder="Gênero"
+                    value={genero}
+                    onChangeText={setGenero}
+                />
+
+                <TouchableOpacity
+                    style={styles.button}
+                    onPress={handleAdd}
+                >
+                    <Text style={styles.buttonText}>
+                        Adicionar
+                    </Text>
+                </TouchableOpacity>
+
+            </View>
 
             <FlatList
                 data={filmes}
@@ -73,9 +80,8 @@ export default function Home() {
                         onDelete={removerFilme}
                     />
                 )}
-                ListEmptyComponent={
-                    <EmptyState />
-                }
+                ListEmptyComponent={<EmptyState />}
+                style={styles.list}
             />
 
         </View>
