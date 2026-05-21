@@ -1,41 +1,32 @@
-import React from 'react';
-import {
-    View,
-    Text,
-    StyleSheet
-} from 'react-native';
-import { Feather } from '@expo/vector-icons';
-import colors from '../styles/colors';
+import { useState } from 'react';
+import { Alert } from 'react-native';
 
-export default function EmptyState() {
-    return (
-        <View style={styles.container}>
-            <Feather name="film" size={64} color={colors.gray} />
-            <Text style={styles.title}>Nenhum filme cadastrado</Text>
-            <Text style={styles.subtitle}>
-                Toque no botão abaixo para adicionar!
-            </Text>
-        </View>
-    );
+export default function useFilmes() {
+    const [filmes, setFilmes] = useState([]);
+
+    const adicionarFilme = (nome, genero) => {
+        if (!nome?.trim() || !genero?.trim()) {
+            Alert.alert('Erro', 'Preencha todos os campos');
+            return false;
+        }
+
+        const novoFilme = {
+            id: Date.now().toString(),
+            nome: nome.trim(),
+            genero: genero.trim(),
+        };
+
+        setFilmes(prev => [novoFilme, ...prev]);
+        return true;
+    };
+
+    const removerFilme = (id) => {
+        setFilmes(prev => prev.filter(filme => filme.id !== id));
+    };
+
+    return {
+        filmes,
+        adicionarFilme,  
+        removerFilme      
+    };
 }
-
-const styles = StyleSheet.create({
-    container: {
-        alignItems: 'center',
-        padding: 40,
-        marginTop: 40,
-    },
-    title: {
-        fontSize: 18,
-        color: colors.gray,
-        textAlign: 'center',
-        fontWeight: '500',
-        marginTop: 16,
-    },
-    subtitle: {
-        fontSize: 14,
-        color: '#bbb',
-        marginTop: 8,
-        textAlign: 'center',
-    },
-});
