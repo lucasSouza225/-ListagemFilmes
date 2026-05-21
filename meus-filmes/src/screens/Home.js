@@ -7,7 +7,8 @@ import {
     TouchableOpacity,
     FlatList,
     Modal,
-    Animated
+    Animated,
+    ImageBackground
 } from 'react-native';
 
 import { Feather, MaterialIcons } from '@expo/vector-icons';
@@ -16,6 +17,7 @@ import styles from '../styles/homeStyles';
 import useFilmes from '../hooks/useFilmes';
 import FilmeItem from '../components/FilmeItem';
 import EmptyState from '../components/EmptyState';
+import todayImage from '../../assets/img/top.jpg'
 
 export default function Home() {
 
@@ -74,34 +76,40 @@ export default function Home() {
     return (
         <View style={styles.container}>
 
-            <View style={styles.header}>
-                <Text style={styles.title}>
-                    Meus Filmes
-                </Text>
-                
-                <View style={styles.statsContainer}>
-                    <View style={styles.statItem}>
-                        <Feather name="film" size={14} color="#fff" />
-                        <Text style={styles.statText}>
-                            {totalFilmes}
-                        </Text>
-                    </View>
+            <ImageBackground 
+                source={todayImage} 
+                style={styles.header}
+                imageStyle={{ borderBottomLeftRadius: 20, borderBottomRightRadius: 20 }}
+            >
+                <View style={styles.headerContent}>
+                    <Text style={styles.title}>
+                        Meus Filmes
+                    </Text>
+                    
+                    <View style={styles.statsContainer}>
+                        <View style={styles.statItem}>
+                            <Feather name="film" size={14} color="#fff" />
+                            <Text style={styles.statText}>
+                                {totalFilmes}
+                            </Text>
+                        </View>
 
-                    <View style={styles.statItem}>
-                        <Feather name="check-circle" size={14} color="#4CAF50" />
-                        <Text style={styles.statText}>
-                            {assistidos}
-                        </Text>
-                    </View>
+                        <View style={styles.statItem}>
+                            <Feather name="check-circle" size={14} color="#4CAF50" />
+                            <Text style={styles.statText}>
+                                {assistidos}
+                            </Text>
+                        </View>
 
-                    <View style={styles.statItem}>
-                        <Feather name="clock" size={14} color="#FF9800" />
-                        <Text style={styles.statText}>
-                            {naoAssistidos}
-                        </Text>
+                        <View style={styles.statItem}>
+                            <Feather name="clock" size={14} color="#FF9800" />
+                            <Text style={styles.statText}>
+                                {naoAssistidos}
+                            </Text>
+                        </View>
                     </View>
                 </View>
-            </View>
+            </ImageBackground>
 
             <FlatList
                 data={filmes}

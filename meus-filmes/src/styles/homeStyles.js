@@ -9,16 +9,32 @@ export default StyleSheet.create({
     },
 
     header: {
-        backgroundColor: colors.primary,
-        padding: 20,
-        alignItems: 'center'
+        width: '100%',
+        height: 150,
+        paddingTop: 40,
+        paddingBottom: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+
+    headerContent: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: 'rgba(0, 0, 0, 0.3)', // Overlay escuro para contraste
+        width: '100%',
+        height: '100%',
+        paddingTop: 40,
     },
 
     title: {
-        fontSize: 24,
+        fontSize: 28,
         fontWeight: 'bold',
         color: colors.white,
-        marginBottom: 8
+        marginBottom: 8,
+        textShadowColor: 'rgba(0, 0, 0, 0.5)',
+        textShadowOffset: { width: 1, height: 1 },
+        textShadowRadius: 3,
     },
 
     statsContainer: {
@@ -32,7 +48,7 @@ export default StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: 6,
-        backgroundColor: 'rgba(255, 255, 255, 0.2)',
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
         paddingHorizontal: 12,
         paddingVertical: 4,
         borderRadius: 20,
@@ -141,6 +157,7 @@ export default StyleSheet.create({
         color: colors.textLight
     },
 
+    // Estilos do botão flutuante (FAB)
     fab: {
         position: 'absolute',
         bottom: 20,
@@ -159,6 +176,7 @@ export default StyleSheet.create({
         zIndex: 999,
     },
 
+    // Estilos do Modal
     modalOverlay: {
         flex: 1,
         backgroundColor: 'rgba(0, 0, 0, 0.5)',
