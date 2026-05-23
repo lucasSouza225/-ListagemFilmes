@@ -1,8 +1,24 @@
-import { useState } from 'react';
+// src/hooks/useFilmes.js
+import { useState, useEffect } from 'react';
 import { Alert } from 'react-native';
+import { filmesIniciais } from '../dataBase/db';
 
 export default function useFilmes() {
     const [filmes, setFilmes] = useState([]);
+
+    useEffect(() => {
+        carregarFilmesIniciais();
+    }, []);
+
+    const carregarFilmesIniciais = () => {
+
+        setFilmes(filmesIniciais);
+        
+
+        // if (filmes.length === 0) {
+        //     setFilmes(filmesIniciais);
+        // }
+    };
 
     const adicionarFilme = (nome, genero) => {
         if (!nome?.trim() || !genero?.trim()) {
@@ -14,7 +30,7 @@ export default function useFilmes() {
             id: Date.now().toString(),
             nome: nome.trim(),
             genero: genero.trim(),
-            assistido: false,  
+            assistido: false,
             dataAdicionado: new Date().toISOString(),
         };
 

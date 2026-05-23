@@ -79,7 +79,6 @@ export default function Home() {
             <ImageBackground 
                 source={todayImage} 
                 style={styles.header}
-                imageStyle={{ borderBottomLeftRadius: 20, borderBottomRightRadius: 20 }}
             >
                 <View style={styles.headerContent}>
                     <Text style={styles.title}>

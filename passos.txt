@@ -7,3 +7,4 @@
     npm install
     npx expo start 
     npx expo start --web
+    npm run android
